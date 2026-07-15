@@ -1,0 +1,26 @@
+services:
+  db:
+    image: mysql:8
+    container_name: markdown_app_db
+    environment:
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE  : ${DB_NAME}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - ./volumes/db_data:/var/lib/mysql
+    ports:
+      - "${DB_PORT}:${DB_PORT}"
+
+  minio:
+    image: minio/minio
+    container_name: markdown_app_minio
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY}
+      MINIO_BUCKET: ${MINIO_BUCKET}
+    command: server /data
+    volumes:
+      - ./volumes/minio_data:/data
+    ports:
+      - "${MINIO_PORT}:${MINIO_PORT}"
