@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="https://img.shields.io/badge/Status-Em%20Andamento-yellow" alt="Status do Projeto">
-</p>
-
 ## About the project
 
 The **Notes API** is an application focused 100% on a markdown/notes microservice, integrating a few external and internal services to compose its logic:
